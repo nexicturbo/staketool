@@ -26,6 +26,20 @@ Stand alone binaries for multiple platforms can be downloaded under [releases](h
 
 If you prefer to run the CLI apps under nodejs (>=14) you can do so by cloning the repository and running `npm ci`. After that you can run the tools by using `node staketool.js` and `node signtxtool.js`.
 
+### Windows Command Line Notes
+
+Download `staketool-windows-1.3.0.zip` from the latest release, extract it, and open PowerShell or Command Prompt in the extracted folder before running the tools. The `.exe` files are command line applications; double-clicking them may open and close a console window before the output can be read.
+
+In PowerShell, use `.\staketool.exe` and `.\signtxtool.exe`, and wrap JSON arguments such as `--payaddress` in single quotes:
+
+`.\staketool.exe createstakeverification --stake=ztpwi9FUYVjPRFEXsqTZ5zwvtUZCdaUNYy4 --payaddress='[{"address":"ztpwi9FUYVjPRFEXsqTZ5zwvtUZCdaUNYy4","pct":60.00},{"address":"ztjSb53TJSLEG3VBqoBiTiZLkken6nL4ZJN","pct":40.00}]' --system=super`
+
+If using Command Prompt (`cmd.exe`), keep the same command structure but escape the JSON quotes:
+
+`staketool.exe createstakeverification --stake=ztpwi9FUYVjPRFEXsqTZ5zwvtUZCdaUNYy4 --payaddress="[{\"address\":\"ztpwi9FUYVjPRFEXsqTZ5zwvtUZCdaUNYy4\",\"pct\":60.00},{\"address\":\"ztjSb53TJSLEG3VBqoBiTiZLkken6nL4ZJN\",\"pct\":40.00}]" --system=super`
+
+The following examples use PowerShell syntax. Replace sample addresses, private keys, and API keys with your own values.
+
 ### What You Will Need
 * The ZEN address where the stake amount will reside, a small amount to create the verification transaction is needed in this address (<0.1 ZEN). No Super or Secure Nodes are allowed to be registered with this address prior to verification, it has to be a new stake address. The same stake address cannot be verified on both tracking systems.
 * One to five 'payto' addresses. A percentage of the node earnings may be split between addresses.
@@ -52,6 +66,10 @@ Command line:
 
 `./staketool createstakeverification --stake=ztpwi9FUYVjPRFEXsqTZ5zwvtUZCdaUNYy4 --payaddress='[{"address":"ztpwi9FUYVjPRFEXsqTZ5zwvtUZCdaUNYy4","pct":60.00},{"address":"ztjSb53TJSLEG3VBqoBiTiZLkken6nL4ZJN","pct":40.00}]' --system=super`
 
+Windows PowerShell:
+
+`.\staketool.exe createstakeverification --stake=ztpwi9FUYVjPRFEXsqTZ5zwvtUZCdaUNYy4 --payaddress='[{"address":"ztpwi9FUYVjPRFEXsqTZ5zwvtUZCdaUNYy4","pct":60.00},{"address":"ztjSb53TJSLEG3VBqoBiTiZLkken6nL4ZJN","pct":40.00}]' --system=super`
+
 The `--payaddress` argument data must be valid JSON and consist of one to five 'payto' addresses with a percentage split for each. All pct must add up to 100. Depending on your operating system and shell, different forms of escaping/encapsulating in quotes have to be used to provide the `--payaddress` data. An `"address":` in `--payaddress` may be the same as the `--stake`.  
 The `--system` argument is required. Valid values are `super, secure, or testnet`
 
@@ -59,6 +77,10 @@ The `--system` argument is required. Valid values are `super, secure, or testnet
 Command line:
 
 `./signtxtool signverificationtransaction --privkey=cQ3iBWAa2BwNCAjBWPMRryuib3QbfYwbfhbB8dpJnKShowfXp43x`
+
+Windows PowerShell:
+
+`.\signtxtool.exe signverificationtransaction --privkey=cQ3iBWAa2BwNCAjBWPMRryuib3QbfYwbfhbB8dpJnKShowfXp43x`
 
 This step may be completed on an air gapped system by copying the `./verificationfiles` folder created in Step 1. Copy the files back to the first system and replace the originals once the transaction is signed.
 
@@ -68,6 +90,10 @@ The private key can be provided using the `--privkey` argument, or by exporting 
 Command line:
 
 `./staketool sendtxandstakeverification  --apikey=xn571c0cf42af2jcbb8dab2fafb973bfd14a2c0dbd --system=super`
+
+Windows PowerShell:
+
+`.\staketool.exe sendtxandstakeverification --apikey=xn571c0cf42af2jcbb8dab2fafb973bfd14a2c0dbd --system=super`
 
 This step should result in a status message from the Node tracking server. The verification request is confirmed after five blocks.
 
@@ -83,16 +109,20 @@ Rerun Steps 1-3 with the same stake address but provide different 'payto' addres
 
 #### List Existing Stakes - Retrieve the current list of stakes and their status from the tracking servers.  
 Command line: `./staketool liststakes --apikey=xn571c0cf42af2jcbb8dab2fafb973bfd14a2c0dbd --system=super`  
+Windows PowerShell: `.\staketool.exe liststakes --apikey=xn571c0cf42af2jcbb8dab2fafb973bfd14a2c0dbd --system=super`
 
 #### Get Balance - Check the current balance of any zen address. 
 Command line: `./staketool getbalance --stake=ztpwi9FUYVjPRFEXsqTZ5zwvtUZCdaUNYy4 --system=super`  
+Windows PowerShell: `.\staketool.exe getbalance --stake=ztpwi9FUYVjPRFEXsqTZ5zwvtUZCdaUNYy4 --system=super`
 
 #### Cancel Request - Cancel a confirming or verified request. 
 Command line: `./staketool cancelstakeverification --idstake=201 --apikey=xn571c0cf42af2jcbb8dab2fafb973bfd14a2c0dbd --system=super`  
+Windows PowerShell: `.\staketool.exe cancelstakeverification --idstake=201 --apikey=xn571c0cf42af2jcbb8dab2fafb973bfd14a2c0dbd --system=super`
 The stake id for --idstake can be found using the 'liststakes' command
 
 #### Derive Addresses and Keys From Seed Phrase
 Command line: `./signtxtool keysfromseed --seed='my seed phrase'`    
+Windows PowerShell: `.\signtxtool.exe keysfromseed --seed='my seed phrase'`
 The signtx tool can list your addresses and private keys from your seed phrase. CAUTION: only perform this action on a secure system.  
 
 
