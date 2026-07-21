@@ -33,7 +33,7 @@ staketool.exe createstakeverification --stake=ztpwi9FUYVjPRFEXsqTZ5zwvtUZCdaUNYy
 Run the signing command from the same extracted folder:
 
 ```powershell
-.\signtxtool.exe signverificationtransaction --privkey=cQ3iBWAa2BwNCAjBWPMRryuib3QbfYwbfhbB8dpJnKShowfXp43x
+.\signtxtool.exe signverificationtransaction --privkey=cQ3iBWAa2BwNCAjBWPMRryuib3QbfYwbfhbB8dpJnKShowfXp43x --system=super
 ```
 
 If you do not pass `--privkey`, the tool prompts for the private key. For an offline signing flow, copy the generated `verificationfiles` folder to the offline Windows machine, run `signtxtool.exe` there, and copy the signed files back to the original machine before sending.

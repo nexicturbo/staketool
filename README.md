@@ -80,7 +80,7 @@ Command line:
 
 Windows PowerShell:
 
-`.\signtxtool.exe signverificationtransaction --privkey=cQ3iBWAa2BwNCAjBWPMRryuib3QbfYwbfhbB8dpJnKShowfXp43x`
+`.\signtxtool.exe signverificationtransaction --privkey=cQ3iBWAa2BwNCAjBWPMRryuib3QbfYwbfhbB8dpJnKShowfXp43x --system=super`
 
 This step may be completed on an air gapped system by copying the `./verificationfiles` folder created in Step 1. Copy the files back to the first system and replace the originals once the transaction is signed.
 
